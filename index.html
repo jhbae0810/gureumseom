@@ -173,22 +173,37 @@ body.joining .tools,body.joining nav,body.joining main{display:none}
 #join input{font-size:18px;padding:10px 12px}
 #join .btn{font-size:17px;padding:13px 18px}
 #join .wide{width:100%;margin-top:16px}
+#j-ais{display:grid;gap:10px}
+.jt{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.jt img{width:100%;display:block;border-radius:10px;border:2px solid var(--light)}
+.jb{display:grid;gap:6px}
+#join .jb .chip{font-size:16px;padding:10px}
+.mix{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--pale)}
+.lv6{margin-top:6px;text-align:left;font-size:13px}
+.lvr{display:grid;grid-template-columns:66px 1fr auto;gap:5px;align-items:center;margin:2px 0}
+.lvr div{height:12px;background:var(--pale);border-radius:4px;overflow:hidden}
+.lvr i{display:block;height:100%;background:var(--mid);transition:width .2s}
+.lvr.ok i{background:var(--t2)}.lvr.ok span{font-weight:700}
 #j-in{width:150px;font-size:28px!important;letter-spacing:.2em;text-align:center}
 </style><script src="lib/qr.js"></script></head><body>
 <header><div class="hl"><h1 id="logo" style="cursor:pointer">구름섬 놀이공원 데이터 실습</h1><p>6학년 데이터 파트 언플러그드 활동</p></div><div class="tools"><button id="tl-live" aria-pressed="false">폰으로 함께하기</button><button id="tl-tally" aria-pressed="false">응답 모으기</button><button id="tl-zoom">크게 보기</button><button id="tl-full">전체 화면</button></div></header>
 <div id="tally"><h3>응답 모으기<button class="x" id="ty-rs">0으로</button></h3><div class="pre" id="ty-pre"></div><div id="ty-rows"></div></div>
 <div id="live"><div class="panel">
-<div id="lv-none"><h3>폰으로 함께하기</h3><p style="margin:0 0 14px">방을 열면 저마다 자기 폰으로 설문 카드를 낼 수 있어요.</p><div class="row"><button class="btn" id="lv-open">방 열기</button><button class="btn ghost lv-x">닫기</button></div></div>
-<div id="lv-room"><div id="lv-qr"></div><div><p class="sub">폰 카메라로 찍거나 아래 주소로 들어와요</p><p id="lv-url"></p><p class="sub">방 번호</p><p class="code" id="lv-code"></p><p class="big" id="lv-n" style="margin:10px 0 16px"></p><div class="row"><button class="btn lv-x">닫기</button><button class="btn ghost" id="lv-new">새 방 열기</button></div></div></div>
+<div id="lv-none"><h3>폰으로 함께하기</h3><p style="margin:0 0 14px">방을 열면 저마다 자기 폰으로 답을 낼 수 있어요. 실습 3, 5, 6에서 써요.</p><div class="row"><button class="btn" id="lv-open">방 열기</button><button class="btn ghost lv-x">닫기</button></div></div>
+<div id="lv-room"><div id="lv-qr"></div><div><p class="sub">폰 카메라로 찍거나 아래 주소로 들어와요</p><p id="lv-url"></p><p class="sub">방 번호</p><p class="code" id="lv-code"></p><p class="big" id="lv-n" style="margin:10px 0 16px"></p><div class="row"><button class="btn lv-x">닫기</button><button class="btn ghost" id="lv-wipe">받은 답 모두 지우기</button><button class="btn ghost" id="lv-new">새 방 열기</button></div></div></div>
 <p class="msg" id="lv-msg"></p></div></div>
 <div id="join">
 <div class="box" id="j-code"><h3>방 번호 네 자리를 적어 주세요</h3><p class="sub">앞 화면에 크게 적혀 있어요</p><div class="row"><input type="text" id="j-in" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" id="j-go">들어가기</button></div><p class="msg" id="j-msg"></p></div>
-<div id="j-card"><p class="scene">내일은 구름섬으로 현장 체험학습을 가요. 무엇부터 탈지 정하려고 해요. 이름은 쓰지 말고 설문 카드를 한 장 내 주세요.</p>
+<div class="box" id="j-wait"><h3>잠깐 기다려 주세요</h3><p style="margin:0">앞 화면을 함께 보다가 차례가 되면 여기에 답을 고르는 화면이 나와요.</p></div>
+<div id="j-s3"><p class="scene">내일은 구름섬으로 현장 체험학습을 가요. 무엇부터 탈지 정하려고 해요. 이름은 쓰지 말고 설문 카드를 한 장 내 주세요.</p>
 <div class="box"><h3>설문 카드</h3><p style="margin:0 0 6px;font-weight:600">① 가장 먼저 타고 싶은 놀이기구는?</p><div class="chips" id="j-ride"></div>
 <p style="margin:14px 0 6px;font-weight:600">② 그 놀이기구를 몇 분까지 기다릴 수 있나요?</p><input type="number" id="j-min" min="0" max="180" inputmode="numeric" style="width:110px"> 분
 <p style="margin:14px 0 6px;font-weight:600">③ 고른 까닭을 한 낱말로 써요</p><input type="text" id="j-why" maxlength="12" style="width:100%">
-<button class="btn wide" id="j-send">카드 내기</button><p class="msg" id="j-smsg"></p></div></div>
-<div class="box" id="j-done"><h3>카드를 냈어요</h3><p style="margin:0">앞 화면 표와 그래프에 내 카드가 더해졌는지 살펴보세요.</p><button class="btn ghost wide" id="j-edit">고쳐서 다시 내기</button></div>
+<button class="btn wide" id="j-send3">카드 내기</button><p class="msg" id="j-m3"></p></div></div>
+<div id="j-s5"><p class="scene">구름섬 곳곳에서 인공지능이 일하고 있어요. 저마다 무엇을 보고, 듣고, 읽으면서 일하는지 골라 주세요. 두 가지를 함께 쓰는 인공지능도 있어요.</p>
+<div id="j-ais"></div><button class="btn wide" id="j-send5">답 내기</button><p class="msg" id="j-m5"></p></div>
+<div id="j-s6"><div class="box"><h3 id="j-6t"></h3><div id="j-tests"></div><button class="btn wide" id="j-send6">답 내기</button><p class="msg" id="j-m6"></p></div></div>
+<div class="box" id="j-done"><h3 id="j-dt"></h3><p style="margin:0" id="j-dp"></p><button class="btn ghost wide" id="j-edit">고쳐서 다시 내기</button></div>
 </div>
 <nav id="nav"></nav>
 <main>
@@ -218,7 +233,7 @@ body.joining .tools,body.joining nav,body.joining main{display:none}
 <div class="two"><div class="box"><h3 id="p-lt"></h3><div id="p-left"></div></div><div class="box"><h3 id="p-rt"></h3><div id="p-right"></div></div></div><details class="tip"><summary>교실에서 할 때</summary><dl><dt>핵심 개념</dt><dd>그림도 0과 1로 바꿔 전달하고 다시 그림으로 되돌릴 수 있음</dd><dt>발문</dt><dd>한 칸이라도 잘못 들으면 그림이 어떻게 되나요?</dd><dd>칸 수를 늘리면 무엇이 좋아지고 무엇이 힘들어지나요?</dd><dt>흔한 오개념</dt><dd>컴퓨터가 그림을 그림 모양 그대로 저장한다고 생각함</dd><dt>준비와 진행</dt><dd>모눈종이 두 장 준비. 짝끼리 등을 지고 앉아 숫자만 불러 주기</dd></dl></details></section>
 
 <section id="s5"><h2>실습 5: 구름섬 인공지능 찾기</h2><p class="scene">구름섬 곳곳에서 인공지능이 일하고 있어요. 저마다 무엇을 보고, 듣고, 읽으면서 일하는지 골라 주세요. 두 가지를 함께 쓰는 인공지능도 있어요.</p>
-<div class="row" style="margin-bottom:12px"><button class="btn" id="a-chk">맞혀 보기</button><button class="btn ghost" id="a-rs">처음부터</button><span class="msg" id="a-msg" style="margin:0"></span></div>
+<div class="row" style="margin-bottom:12px"><button class="btn" id="a-chk">맞혀 보기</button><button class="btn ghost" id="a-rs">처음부터</button><span class="msg" id="a-msg" style="margin:0"></span><span class="sub" id="a-live" style="margin:0"></span></div>
 <div class="ais" id="ais"></div><details class="tip"><summary>교실에서 할 때</summary><dl><dt>핵심 개념</dt><dd>인공지능은 하는 일에 따라 쓰는 데이터 유형이 다름</dd><dt>발문</dt><dd>이 인공지능은 무엇을 보고, 듣고, 읽으면서 일하나요?</dd><dd>두 가지 유형을 함께 써야 하는 까닭은 무엇일까요?</dd><dt>흔한 오개념</dt><dd>인공지능은 한 가지 데이터만 쓴다고 생각함</dd><dt>준비와 진행</dt><dd>카드 8장을 모둠에 나눠 주고 유형 이름표 네 개 위에 올려놓기. 두 유형에 걸치는 카드는 가운데에 놓기</dd></dl></details></section>
 
 <section id="s6"><h2>실습 6: 치우친 카드로 규칙 만들기</h2><p class="scene">구름섬 숲에는 여기에만 사는 생물 모모와 루루가 살아요. 생물관 안내 로봇이 둘을 가려낼 수 있게 규칙을 만들어 주세요.</p>
@@ -227,7 +242,7 @@ body.joining .tools,body.joining nav,body.joining main{display:none}
 <div class="box"><h3>어디가 닮았나요? 찾은 특징을 적어요</h3><textarea id="feat" placeholder="예: 몸통 모양, …"></textarea></div></div>
 <div id="st2" class="st"><div class="box"><h3>사육사가 이름표를 붙여 준 카드 10장이에요</h3><div class="cards" id="c10"></div></div>
 <div class="box"><h3>모모를 알아보는 규칙을 한 문장으로 써요</h3><input type="text" id="rule1" style="width:100%" placeholder="~이면 모모"></div></div>
-<div id="st3" class="st"><div class="box"><h3>숲에서 새로 만난 생물 다섯 마리예요. 모모일까요, 루루일까요?</h3><p class="msg">내 규칙: <span id="rshow"></span></p><div class="test" id="tests"></div><div class="row" style="margin-top:12px"><span class="big" id="t-score"></span><button class="btn ghost" id="t-rs">다시 맞히기</button><button class="btn rose" id="t-why">왜 틀렸을까?</button></div><p class="msg" id="t-msg"></p></div></div>
+<div id="st3" class="st"><div class="box"><h3>숲에서 새로 만난 생물 다섯 마리예요. 모모일까요, 루루일까요?</h3><p class="msg">내 규칙: <span id="rshow"></span></p><div class="test" id="tests"></div><div class="row" style="margin-top:12px"><span class="big" id="t-score"></span><button class="btn ghost" id="t-rs">다시 맞히기</button><button class="btn rose" id="t-why">왜 틀렸을까?</button></div><p class="sub" id="t-live" style="margin:8px 0 0"></p><p class="msg" id="t-msg"></p></div></div>
 <div id="st4" class="st"><div class="box"><h3>사육사가 카드 6장을 더 보내 줬어요. 이번에는 몸 색이 섞여 있어요</h3><div class="cards" id="c6" style="grid-template-columns:repeat(6,1fr)"></div></div>
 <div class="box"><h3>처음에 받은 이름표 카드 10장</h3><div class="cards" id="c10b" style="grid-template-columns:repeat(10,1fr)"></div></div>
 <div class="box"><h3>규칙을 고쳐 써요</h3><input type="text" id="rule2" style="width:100%" placeholder="~이면 모모"><div class="row" style="margin-top:10px"><button class="btn" id="go3">고친 규칙으로 다시 맞혀 보기</button></div></div></div>
@@ -238,7 +253,7 @@ const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement
 const TYPES=['글자','숫자','이미지','소리'];
 const TABS=['짝 맞추기','데이터 사냥','설문 카드','도장 무늬','인공지능 찾기','치우친 카드'];
 /* tabs */
-function show(n){document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i==n+1));document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-selected',i==n+1));const h=n<0?'#home':'#s'+(n+1);if(location.hash!=h)history.replaceState(null,'',h);document.body.classList.toggle('athome',n<0);scrollTo(0,0)}
+function show(n){document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i==n+1));document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-selected',i==n+1));const h=n<0?'#home':'#s'+(n+1);if(location.hash!=h)history.replaceState(null,'',h);document.body.classList.toggle('athome',n<0);scrollTo(0,0);show.n=n;liveNow()}
 const HOME=[['구름섬 데이터 짝 맞추기','뒤집힌 카드에서 같은 일을 하는 두 장을 찾아요','h1'],['제한 시간 데이터 사냥','놀이기구 앞에서 2분 동안 데이터를 찾아요','h2'],['놀이기구 설문 카드','무엇부터 탈지 친구들에게 묻고 표로 정리해요','h3'],['무전으로 도장 무늬 보내기','정문에서 후문으로 무늬를 숫자로만 알려 줘요','h4'],['구름섬 인공지능 찾기','인공지능이 무엇을 보고 듣고 읽는지 맞혀요','h5'],['치우친 카드로 규칙 만들기','처음 보는 생물 모모와 루루를 가려내요','h6']];
 {const b=el('button','','홈');b.onclick=()=>show(-1);$('#nav').append(b)}
 TABS.forEach((t,i)=>{const b=el('button','',`실습 ${i+1} ${t}`);b.onclick=()=>show(i);$('#nav').append(b)});
@@ -281,8 +296,8 @@ $('#tm-go').onclick=()=>{if(H.tick){clearInterval(H.tick);H.tick=null;$('#tm-go'
 $('#tm-rs').onclick=()=>{clearInterval(H.tick);H.tick=null;H.left=120;H.items=[];$('#tm-go').textContent='시작';tmShow();hDraw()};
 
 /* 3 survey */
-let Q={ride:null,rows:[],live:{}};
-function liveRows(){return Object.values(Q.live).filter(r=>r&&Number.isInteger(r.ride)&&r.ride>=0&&r.ride<5&&typeof r.min=='number').map(r=>({ride:r.ride,min:r.min,why:String(r.why||'').slice(0,12)}))}
+let Q={ride:null,rows:[]},LV={};
+function liveRows(){return Object.values(LV.s3||{}).filter(r=>r&&Number.isInteger(r.ride)&&r.ride>=0&&r.ride<5&&typeof r.min=='number').map(r=>({ride:r.ride,min:r.min,why:String(r.why||'').slice(0,12)}))}
 function qAll(){return Q.rows.concat(liveRows())}
 RIDES.forEach((r,i)=>{const b=el('button','chip',r);b.onclick=()=>{Q.ride=i;document.querySelectorAll('#q-ride .chip').forEach((x,j)=>x.classList.toggle('sel',j==i))};$('#q-ride').append(b)});
 function qDraw(){const all=qAll(),cnt=RIDES.map((_,i)=>all.filter(r=>r.ride==i)),mx=Math.max(1,...cnt.map(c=>c.length));
@@ -290,7 +305,7 @@ function qDraw(){const all=qAll(),cnt=RIDES.map((_,i)=>all.filter(r=>r.ride==i))
  const w=$('#q-why-list');w.textContent=all.length?'고른 까닭: '+all.map(r=>r.why).filter(Boolean).join(', '):''}
 $('#q-add').onclick=()=>{const min=parseInt($('#q-min').value),m=$('#q-msg');if(Q.ride==null||isNaN(min)){m.className='msg bad';m.textContent=Q.ride==null?'놀이기구를 골라 주세요':'기다릴 시간은 숫자로 적어 주세요';return}Q.rows.push({ride:Q.ride,min,why:$('#q-why').value.trim()});$('#q-min').value='';$('#q-why').value='';m.className='msg';m.textContent=`카드 ${qAll().length}장이 모였어요`;qDraw()};
 $('#q-demo').onclick=()=>{[[0,20,'속도'],[0,15,'짜릿함'],[3,40,'재미'],[0,10,'높이'],[1,30,'음악'],[3,35,'운전'],[4,25,'경치'],[2,20,'흔들림']].forEach(([ride,min,why])=>Q.rows.push({ride,min,why}));qDraw()};
-$('#q-clr').onclick=()=>{Q.rows=[];if(L.code){Q.live={};api('rooms/'+L.code+'/s3',{method:'DELETE'}).catch(()=>{})}qDraw();liveDraw()};
+$('#q-clr').onclick=()=>{Q.rows=[];if(L.code){delete LV.s3;api('rooms/'+L.code+'/s3',{method:'DELETE'}).catch(()=>{})}qDraw();liveDraw()};
 
 /* 4 pixels */
 function cloud16(){const o=[];for(let y=0;y<16;y++){let s='';for(let x=0;x<16;x++){let v=0;[[5,8,3.6],[9,6.5,4.2],[12,9,3.2],[7.5,10.5,3]].forEach(([cx,cy,r])=>{if((x+.5-cx)**2+(y+.5-cy)**2<=r*r)v=1});if(y>=13)v=0;s+=v}o.push(s)}return o}
@@ -313,80 +328,100 @@ PATS.forEach((p,i)=>{const b=el('button','chip',p[0]);b.onclick=()=>{P.i=i;pRese
 /* 5 AI */
 const AIS=[['대기 시간 예측','줄 선 사람 수와 기온을 보고 30분 뒤 대기 시간을 알려 줘요',[1]],['얼굴 인식 입장','연간 회원이 입구 카메라에 얼굴을 비추면 문을 열어 줘요',[2]],['안내판 번역','안내판을 카메라로 비추면 손님 나라의 말로 바꿔 보여 줘요',[0,2]],['미아 찾기 로봇','길 잃은 아이의 말을 알아듣고 옷 색깔로 부모를 찾아 줘요',[2,3]],['내 사진 찾기','포토존 사진 수천 장에서 내 얼굴이 나온 사진만 골라 줘요',[2]],['놀이기구 점검','레일에서 나는 소리를 듣고 고장 날 곳을 미리 찾아요',[3]],['후기 분석','손님들이 쓴 후기를 읽고 칭찬과 불만이 많은 곳을 찾아요',[0]],['매점 준비량 예측','그동안 팔린 개수와 내일 기온을 보고 핫도그를 몇 개 준비할지 정해요',[1]]];
 let A={pick:AIS.map(()=>new Set()),chk:false};
-function aDraw(){const g=$('#ais');g.innerHTML='';let ok=0;AIS.forEach(([t,d,ans],i)=>{const good=ans.length==A.pick[i].size&&ans.every(k=>A.pick[i].has(k));ok+=good;const c=el('div','ai'+(A.chk?(good?' ok':' no'):''),`<small>AI ${i+1}</small><b>${t}</b><p>${d}</p>`);const r=el('div','row');TYPES.forEach((_,k)=>{const b=tpBtn(k,A.pick[i].has(k));b.onclick=()=>{A.pick[i].has(k)?A.pick[i].delete(k):A.pick[i].add(k);A.chk=false;aDraw()};r.append(b)});c.append(r);if(A.chk&&!good)c.append(el('p','sub',A.pick[i].size?'무엇을 보고, 듣고, 읽는지 다시 생각해 봐요':'유형을 골라 주세요'));g.append(c)});$('#a-msg').textContent=A.chk?`8개 가운데 ${ok}개 맞혔어요`:''}
+function aDraw(){const g=$('#ais');g.innerHTML='';let ok=0;const m5=live5(),c5=(i,k)=>m5.filter(m=>parseInt(m[i],16)>>k&1).length;$('#a-live').textContent=m5.length?`폰으로 답한 사람 ${m5.length}명`:'';AIS.forEach(([t,d,ans],i)=>{const good=ans.length==A.pick[i].size&&ans.every(k=>A.pick[i].has(k));ok+=good;const c=el('div','ai'+(A.chk?(good?' ok':' no'):''),`<small>AI ${i+1}</small><b>${t}</b><p>${d}</p>`);const r=el('div','row');TYPES.forEach((_,k)=>{const b=tpBtn(k,A.pick[i].has(k));if(m5.length)b.textContent+=' '+c5(i,k);b.onclick=()=>{A.pick[i].has(k)?A.pick[i].delete(k):A.pick[i].add(k);A.chk=false;aDraw()};r.append(b)});c.append(r);if(m5.length){const x=el('div','mix');TYPES.forEach((_,k)=>{const s=el('i');s.style.cssText=`flex:${c5(i,k)};background:var(--t${k})`;x.append(s)});c.append(x)}if(A.chk&&!good)c.append(el('p','sub',A.pick[i].size?'무엇을 보고, 듣고, 읽는지 다시 생각해 봐요':'유형을 골라 주세요'));g.append(c)});$('#a-msg').textContent=A.chk?`8개 가운데 ${ok}개 맞혔어요`:''}
 $('#a-chk').onclick=()=>{A.chk=true;aDraw()};$('#a-rs').onclick=()=>{A={pick:AIS.map(()=>new Set()),chk:false};aDraw()};
 
 /* 6 creatures */
 const STN=['1 특징 찾기','2 이름 보고 규칙 찾기','3 시험 카드 맞히기','4 카드 보태 다시'];let G={cur:0,grp:{},order:[...Array(15)].map((_,i)=>i+1),round:1,ans:{},st:0};
 const ANS={A:'모모',B:'루루',C:'모모',D:'루루',E:'루루'};
-function st(n){G.st=n;document.querySelectorAll('.st').forEach((s,i)=>s.style.display=i==n?'block':'none');document.querySelectorAll('#sn button').forEach((b,i)=>b.className='btn'+(i==n?'':' ghost'));if(n==2)tDraw()}
+function st(n){G.st=n;document.querySelectorAll('.st').forEach((s,i)=>s.style.display=i==n?'block':'none');document.querySelectorAll('#sn button').forEach((b,i)=>b.className='btn'+(i==n?'':' ghost'));if(n==2)tDraw();liveNow()}
 STN.forEach((t,i)=>{const b=el('button','btn ghost',t);b.onclick=()=>st(i);$('#sn').append(b)});
 [0,1,2,3].forEach(k=>{const b=el('button','gsel'+(k==0?' sel':''));b.style.background=`var(--t${k})`;b.onclick=()=>{G.cur=k;document.querySelectorAll('.gsel').forEach((x,j)=>x.classList.toggle('sel',j==k))};$('#gs').append(b)});
 function cDraw(){const c=$('#c15');c.innerHTML='';G.order.forEach(id=>{const b=el('button',G.grp[id]!=null?'g'+G.grp[id]:'',`<img src="cr/c${id}.jpg" alt="카드 ${id}">`);b.onclick=()=>{G.grp[id]=G.grp[id]===G.cur?null:G.cur;cDraw()};c.append(b)})}
 $('#g-sort').onclick=()=>{G.order.sort((a,b)=>(G.grp[a]??9)-(G.grp[b]??9)||a-b);cDraw()};$('#g-rs').onclick=()=>{G.grp={};G.order.sort((a,b)=>a-b);cDraw()};
 function imgs(sel,pre,ids){$(sel).innerHTML=ids.map(i=>`<div><img src="cr/${pre}${i}.jpg" alt=""></div>`).join('')}
 imgs('#c10','t',[1,2,3,4,5,6,7,8,9,10]);imgs('#c10b','t',[1,2,3,4,5,6,7,8,9,10]);imgs('#c6','b',[11,12,13,14,15,16]);
-function tDraw(){$('#rshow').textContent=(G.round==2?$('#rule2').value:$('#rule1').value)||'(아직 규칙을 쓰지 않았어요)';const w=$('#tests');w.innerHTML='';const keys=Object.keys(ANS);let n=0,ok=0;
+function tDraw(){$('#rshow').textContent=(G.round==2?$('#rule2').value:$('#rule1').value)||'(아직 규칙을 쓰지 않았어요)';const w=$('#tests');w.innerHTML='';const keys=Object.keys(ANS);let n=0,ok=0;const cur=live6(G.round==2?'s6b':'s6a'),prev=G.round==2?live6('s6a'):null;$('#t-live').textContent=prev?(cur.length||prev.length?`폰으로 답한 사람: 처음 ${prev.length}명, 다시 ${cur.length}명`:''):cur.length?`폰으로 답한 사람 ${cur.length}명`:'';
  keys.forEach((k,i)=>{const done=G.ans[k]!=null,open=i==0||G.ans[keys[i-1]]!=null;const d=el('div','tc'+(done?(G.ans[k]==ANS[k]?' ok':' no'):''));
   if(!open){d.innerHTML=`<div style="aspect-ratio:320/395;border-radius:10px;background:var(--pale);display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--mid)">${k}</div>`}
-  else{d.innerHTML=`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`;if(done){n++;ok+=G.ans[k]==ANS[k];d.append(el('div','ans',`내 답 ${G.ans[k]}, 정답은 ${ANS[k]}`))}else{const r=el('div','row');r.style.justifyContent='center';r.style.marginTop='6px';['모모','루루','모르겠어요'].forEach(a=>{const b=el('button','btn'+(a=='모르겠어요'?' ghost':''),a);b.onclick=()=>{G.ans[k]=a;tDraw()};r.append(b)});d.append(r)}}w.append(d)});
+  else{d.innerHTML=`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`;if(done){n++;ok+=G.ans[k]==ANS[k];d.append(el('div','ans',`내 답 ${G.ans[k]}, 정답은 ${ANS[k]}`))}else{const r=el('div','row');r.style.justifyContent='center';r.style.marginTop='6px';['모모','루루','모르겠어요'].forEach(a=>{const b=el('button','btn'+(a=='모르겠어요'?' ghost':''),a);b.onclick=()=>{G.ans[k]=a;tDraw()};r.append(b)});d.append(r)}if(cur.length||(prev&&prev.length)){const v=el('div','lv6');J6.forEach(([c,t])=>{const a=cur.filter(m=>m[i]==c).length,p=prev?prev.filter(m=>m[i]==c).length:null;v.append(el('div','lvr'+(done&&t==ANS[k]?' ok':''),`<span>${t}</span><div><i style="width:${cur.length?a/cur.length*100:0}%"></i></div><b>${p!=null?p+' → '+a:a}</b>`))});d.append(v)}}w.append(d)});
  if(n==5&&G.round!=2)G.first=ok;$('#t-score').textContent=n?(G.round==2&&n==5&&G.first!=null?`처음 규칙으로는 ${G.first}마리, 고친 규칙으로는 ${ok}마리 맞혔어요`:`${n}마리 가운데 ${ok}마리 맞혔어요`):'';$('#t-why').style.display=n==5&&G.round==1?'':'none';if(n<5)$('#t-msg').textContent=''}
 $('#t-rs').onclick=()=>{G.ans={};tDraw()};
 $('#t-why').onclick=()=>{$('#t-msg').className='msg';$('#t-msg').innerHTML='이름표가 붙은 카드 10장을 다시 보세요. 모모는 모두 분홍색, 루루는 모두 하늘색이었어요. 처음 받은 카드가 한쪽으로 치우쳐 있었던 거예요.<br>둘이 정말로 다른 곳은 꼬리 끝이에요. 털방울이면 모모, 세모면 루루예요. 4단계에서 카드를 더 보고 규칙을 고쳐 봐요.'};
 $('#go3').onclick=()=>{G.round=2;G.ans={};st(2)};
 /* live: 참여자 폰과 실시간 연결 */
-const DB='https://gureumseom-6a4a3-default-rtdb.asia-southeast1.firebasedatabase.app';/* 파이어베이스 실시간 데이터베이스 주소를 따옴표 안에 넣어요 */
+const DB='https://gureumseom-6a4a3-default-rtdb.asia-southeast1.firebasedatabase.app';/* 파이어베이스 실시간 데이터베이스 주소 */
 const LIVE_H=6;/* 방이 열려 있는 시간 */
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const LIVE_Q=['s3','s5','s6a','s6b'];
+const mem={},store={get(k){try{return localStorage.getItem(k)??mem[k]??null}catch(e){return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
 const dbu=p=>DB.replace(/\/+$/,'')+'/'+p+'.json';
 const api=(p,o)=>fetch(dbu(p),o).then(r=>r.ok?r.json():Promise.reject(r.status));
 const put=(p,v)=>api(p,{method:'PUT',body:JSON.stringify(v)});
-let L={code:null,es:null,timer:null,qr:null};
-function liveSet(path,data,patch){const ks=path.split('/').filter(Boolean);
- if(!ks.length){if(!patch)Q.live={};Object.entries(data||{}).forEach(([k,v])=>{if(v==null)delete Q.live[k];else Q.live[k]=v})}
- else if(ks.length==1){if(data==null)delete Q.live[ks[0]];else Q.live[ks[0]]=patch?Object.assign(Q.live[ks[0]]||{},data):data}
- else{(Q.live[ks[0]]||(Q.live[ks[0]]={}))[ks[1]]=data}}
+let L={code:null,es:null,timer:null,qr:null,now:null};
+function live5(){return Object.values(LV.s5||{}).map(r=>r&&r.m).filter(m=>/^[0-9a-f]{8}$/.test(m))}
+function live6(k){return Object.values(LV[k]||{}).map(r=>r&&r.m).filter(m=>/^[MLX]{5}$/.test(m))}
+function liveSet(path,data,patch){const ks=path.split('/').filter(Boolean),set=(o,k,v)=>{if(v==null)delete o[k];else o[k]=v},down=(o,k)=>o[k]&&typeof o[k]=='object'?o[k]:(o[k]={});
+ if(patch){let o=LV;ks.forEach(k=>o=down(o,k));Object.entries(data||{}).forEach(([k,v])=>set(o,k,v))}
+ else if(!ks.length)LV=data&&typeof data=='object'?data:{};
+ else{let o=LV;ks.slice(0,-1).forEach(k=>o=down(o,k));set(o,ks[ks.length-1],data)}}
+function liveAll(){qDraw();aDraw();if(G.st==2)tDraw();liveDraw()}
 function liveStop(){if(L.es)L.es.close();clearInterval(L.timer);L.es=L.timer=null}
-function liveListen(){liveStop();if(!L.code)return;const p='rooms/'+L.code+'/s3';
- if(window.EventSource){const es=L.es=new EventSource(dbu(p)),on=e=>{const d=JSON.parse(e.data);liveSet(d.path,d.data,e.type=='patch');qDraw();liveDraw()};es.addEventListener('put',on);es.addEventListener('patch',on)}
- else{const f=()=>api(p).then(d=>{Q.live=d||{};qDraw();liveDraw()}).catch(()=>{});f();L.timer=setInterval(f,3000)}}
+function liveListen(){liveStop();if(!L.code)return;const p='rooms/'+L.code;
+ if(window.EventSource){const es=L.es=new EventSource(dbu(p)),on=e=>{const d=JSON.parse(e.data);liveSet(d.path,d.data,e.type=='patch');liveAll()};es.addEventListener('put',on);es.addEventListener('patch',on)}
+ else{const f=()=>api(p).then(d=>{LV=d||{};liveAll()}).catch(()=>{});f();L.timer=setInterval(f,3000)}}
+function liveWipe(code){return Promise.all(LIVE_Q.map(k=>api('rooms/'+code+'/'+k,{method:'DELETE'}).catch(()=>{})))}
 async function liveOpen(){const m=$('#lv-msg');m.className='msg';m.textContent='방을 여는 중이에요';
  for(let i=0;i<6;i++){const code=String(1000+Math.random()*9000|0),until=Date.now()+LIVE_H*36e5;
   try{await put('rooms/'+code+'/until',until)}catch(e){continue}
-  await api('rooms/'+code+'/s3',{method:'DELETE'}).catch(()=>{});
-  L.code=code;Q.live={};store.set('gs_room',JSON.stringify({code,until}));m.textContent='';liveListen();qDraw();liveDraw();return}
+  await liveWipe(code);
+  L.code=code;L.now=null;LV={};store.set('gs_room',JSON.stringify({code,until}));m.textContent='';liveListen();liveNow();liveAll();return}
  m.className='msg bad';m.textContent='방을 열지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요'}
-function liveDraw(){const has=!!L.code,n=liveRows().length;
+/* 강사 화면이 어느 실습에 있는지 참여자 폰에 알려요 */
+function liveNow(){if(!L.code)return;const n=show.n,k=n==2?'s3':n==4?'s5':n==5&&G.st==2?(G.round==2?'s6b':'s6a'):'wait';if(k==L.now)return;L.now=k;put('rooms/'+L.code+'/now',k).catch(()=>{L.now=null})}
+function liveDraw(){const has=!!L.code,n3=liveRows().length,n5=live5().length,n6=live6(G.round==2?'s6b':'s6a').length;
  $('#lv-none').style.display=has?'none':'';$('#lv-room').style.display=has?'':'none';
- $('#q-lmsg').textContent=has?`방 번호 ${L.code}, 폰으로 낸 카드 ${n}장`:'';
- if(!has){$('#lv-open').disabled=!DB;if(!DB){$('#lv-msg').className='msg bad';$('#lv-msg').textContent='index.html의 DB에 저장소 주소를 먼저 넣어 주세요'}return}
+ $('#q-lmsg').textContent=has?`방 번호 ${L.code}, 폰으로 낸 카드 ${n3}장`:'';
+ if(!has){$('#lv-open').disabled=!DB;return}
  const base=location.origin+location.pathname;
  if(L.qr!=L.code){const q=qrcode(0,'M');q.addData(base+'#join='+L.code);q.make();$('#lv-qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});L.qr=L.code}
- $('#lv-url').textContent=base.replace(/^https?:\/\//,'').replace(/index\.html$/,'')+'#join';$('#lv-code').textContent=L.code;$('#lv-n').textContent=`카드 ${n}장이 도착했어요`}
+ $('#lv-url').textContent=base.replace(/^https?:\/\//,'').replace(/index\.html$/,'')+'#join';$('#lv-code').textContent=L.code;
+ $('#lv-n').textContent=L.now=='s3'?`카드 ${n3}장이 도착했어요`:L.now=='s5'?`${n5}명이 답했어요`:L.now=='s6a'||L.now=='s6b'?`${n6}명이 답했어요`:''}
 function liveToggle(on){$('#live').classList.toggle('on',on);$('#tl-live').setAttribute('aria-pressed',on);if(on)liveDraw()}
 function liveInit(){try{const r=JSON.parse(store.get('gs_room'));if(DB&&r&&r.until>Date.now()){L.code=r.code;liveListen()}}catch(e){}
  $('#tl-live').onclick=$('#q-live').onclick=()=>liveToggle(true);document.querySelectorAll('.lv-x').forEach(b=>b.onclick=()=>liveToggle(false));
- $('#live').onclick=e=>{if(e.target.id=='live')liveToggle(false)};$('#lv-open').onclick=$('#lv-new').onclick=liveOpen;liveDraw()}
+ $('#live').onclick=e=>{if(e.target.id=='live')liveToggle(false)};$('#lv-open').onclick=$('#lv-new').onclick=liveOpen;
+ $('#lv-wipe').onclick=()=>{if(!L.code)return;LIVE_Q.forEach(k=>delete LV[k]);liveWipe(L.code);liveAll()};liveDraw()}
 
 /* join: 참여자 화면 */
-let J={code:null,ride:null,dev:null};
+let J={code:null,now:undefined,dev:null,edit:false,timer:null,ride:null,a5:AIS.map(()=>0),a6:{}};
+const J6=[['M','모모'],['L','루루'],['X','모르겠어요']];
 RIDES.forEach((r,i)=>{const b=el('button','chip',r);b.onclick=()=>{J.ride=i;document.querySelectorAll('#j-ride .chip').forEach((x,k)=>x.classList.toggle('sel',k==i))};$('#j-ride').append(b)});
-function joinShow(w){['code','card','done'].forEach(k=>$('#j-'+k).style.display=k==w?'':'none')}
+function j5Draw(){const g=$('#j-ais');g.innerHTML='';AIS.forEach(([t,d],i)=>{const c=el('div','ai',`<small>AI ${i+1}</small><b>${t}</b><p>${d}</p>`),r=el('div','row');TYPES.forEach((_,k)=>{const b=tpBtn(k,!!(J.a5[i]>>k&1));b.onclick=()=>{J.a5[i]^=1<<k;j5Draw()};r.append(b)});c.append(r);g.append(c)})}
+function j6Draw(){const g=$('#j-tests');g.innerHTML='';Object.keys(ANS).forEach(k=>{const d=el('div','jt',`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`),r=el('div','jb');J6.forEach(([v,t])=>{const b=el('button','chip'+(J.a6[k]==v?' sel':''),t);b.onclick=()=>{J.a6[k]=v;j6Draw()};r.append(b)});d.append(r);g.append(d)})}
+function joinView(w){['code','wait','s3','s5','s6','done'].forEach(k=>$('#j-'+k).style.display=k==w?'':'none');scrollTo(0,0)}
+function joinRender(){const k=J.now;if(!LIVE_Q.includes(k)){joinView('wait');return}
+ if(store.get('gs_sent_'+k)==J.code&&!J.edit){$('#j-dt').textContent=k=='s3'?'카드를 냈어요':'답을 냈어요';$('#j-dp').textContent=k=='s3'?'앞 화면 표와 그래프에 내 카드가 더해졌는지 살펴보세요.':'앞 화면에서 다른 사람들은 무엇을 골랐는지 살펴보세요.';joinView('done');return}
+ if(k[1]=='6')$('#j-6t').textContent=k=='s6a'?'숲에서 새로 만난 생물 다섯 마리예요. 모모일까요, 루루일까요?':'고친 규칙으로 다시 골라 주세요';
+ joinView(k.slice(0,2))}
+async function joinPoll(){if(document.hidden||!J.code)return;try{const n=await api('rooms/'+J.code+'/now');if(n!==J.now){if(n=='s6a'||n=='s6b'){J.a6={};j6Draw()}J.now=n;J.edit=false;joinRender()}}catch(e){}}
 function devId(){let d=J.dev||store.get('gs_dev');if(!d){d=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>(b%36).toString(36)).join('');store.set('gs_dev',d)}return J.dev=d}
-function joinStart(code){if(code)joinEnter(code);else joinShow('code')}
-async function joinEnter(code){const m=$('#j-msg');joinShow('code');$('#j-in').value=code;m.className='msg';m.textContent='들어가는 중이에요';
- try{const u=await api('rooms/'+code+'/until');if(!u)throw 0;J.code=code;if(location.hash!='#join='+code)history.replaceState(null,'','#join='+code);m.textContent='';joinShow(store.get('gs_sent')==code?'done':'card')}
+function joinStart(code){if(code)joinEnter(code);else joinView('code')}
+async function joinEnter(code){const m=$('#j-msg');joinView('code');$('#j-in').value=code;m.className='msg';m.textContent='들어가는 중이에요';
+ try{const u=await api('rooms/'+code+'/until');if(!u)throw 0;J.code=code;J.now=undefined;if(location.hash!='#join='+code)history.replaceState(null,'','#join='+code);m.textContent='';await joinPoll();if(J.now===undefined){J.now=null;joinRender()}clearInterval(J.timer);J.timer=setInterval(joinPoll,3000)}
  catch(e){m.className='msg bad';m.textContent='방을 찾지 못했어요. 앞 화면에 적힌 번호를 다시 확인해 주세요'}}
+async function joinSend(k,val,btn,m){btn.disabled=true;m.className='msg';m.textContent='';
+ try{await put('rooms/'+J.code+'/'+k+'/'+devId(),Object.assign(val,{t:{'.sv':'timestamp'}}));store.set('gs_sent_'+k,J.code);J.edit=false;joinRender()}
+ catch(e){m.className='msg bad';m.textContent='내지 못했어요. 잠시 뒤에 다시 눌러 주세요'}
+ btn.disabled=false}
 $('#j-go').onclick=()=>{const c=$('#j-in').value.trim();if(/^\d{4}$/.test(c))joinEnter(c);else{$('#j-msg').className='msg bad';$('#j-msg').textContent='숫자 네 자리로 적어 주세요'}};
 $('#j-in').onkeydown=e=>{if(e.key=='Enter')$('#j-go').click()};
-$('#j-send').onclick=async()=>{const min=parseInt($('#j-min').value),m=$('#j-smsg');
+$('#j-send3').onclick=()=>{const min=parseInt($('#j-min').value),m=$('#j-m3');
  if(J.ride==null||isNaN(min)||min<0||min>180){m.className='msg bad';m.textContent=J.ride==null?'놀이기구를 골라 주세요':'기다릴 시간은 0부터 180까지 숫자로 적어 주세요';return}
- $('#j-send').disabled=true;m.className='msg';m.textContent='';
- try{await put('rooms/'+J.code+'/s3/'+devId(),{ride:J.ride,min,why:$('#j-why').value.trim().slice(0,12),t:{'.sv':'timestamp'}});store.set('gs_sent',J.code);joinShow('done')}
- catch(e){m.className='msg bad';m.textContent='카드를 내지 못했어요. 잠시 뒤에 다시 눌러 주세요'}
- $('#j-send').disabled=false};
-$('#j-edit').onclick=()=>joinShow('card');
-
+ joinSend('s3',{ride:J.ride,min,why:$('#j-why').value.trim().slice(0,12)},$('#j-send3'),m)};
+$('#j-send5').onclick=()=>{const m=$('#j-m5');if(J.a5.some(v=>!v)){m.className='msg bad';m.textContent='아직 고르지 않은 인공지능이 있어요';return}joinSend('s5',{m:J.a5.map(v=>v.toString(16)).join('')},$('#j-send5'),m)};
+$('#j-send6').onclick=()=>{const m=$('#j-m6'),ks=Object.keys(ANS);if(ks.some(k=>!J.a6[k])){m.className='msg bad';m.textContent='다섯 마리 모두 골라 주세요';return}joinSend(J.now=='s6b'?'s6b':'s6a',{m:ks.map(k=>J.a6[k]).join('')},$('#j-send6'),m)};
+$('#j-edit').onclick=()=>{J.edit=true;joinRender()};
+j5Draw();j6Draw();
 /* init */
 $('#logo').onclick=()=>{if(!document.body.classList.contains('joining'))show(-1)};memNew(false);hDraw();tmShow();qDraw();pReset();aDraw();cDraw();st(0);liveInit();route();
 

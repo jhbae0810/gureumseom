@@ -8,19 +8,83 @@
           ".write": "!data.exists() || data.val() < now",
           ".validate": "newData.isNumber() && newData.val() > now && newData.val() < now + 43200000"
         },
+        "now": {
+          ".write": "root.child('rooms').child($room).child('until').val() > now",
+          ".validate": "newData.isString() && newData.val().matches(/^(wait|s3|s5|s6a|s6b)$/)"
+        },
         "s3": {
           ".write": "!newData.exists()",
           "$dev": {
             ".write": "root.child('rooms').child($room).child('until').val() > now",
             ".validate": "$dev.matches(/^[a-z0-9]{12,24}$/) && newData.hasChildren(['ride', 'min', 't'])",
-            "ride": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4" },
-            "min": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 180" },
-            "why": { ".validate": "newData.isString() && newData.val().length <= 12" },
-            "t": { ".validate": "newData.val() == now" },
-            "$other": { ".validate": false }
+            "ride": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+            },
+            "min": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 180"
+            },
+            "why": {
+              ".validate": "newData.isString() && newData.val().length <= 12"
+            },
+            "t": {
+              ".validate": "newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         },
-        "$other": { ".validate": false }
+        "s5": {
+          ".write": "!newData.exists()",
+          "$dev": {
+            ".write": "root.child('rooms').child($room).child('until').val() > now",
+            ".validate": "$dev.matches(/^[a-z0-9]{12,24}$/) && newData.hasChildren(['m', 't'])",
+            "m": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}$/)"
+            },
+            "t": {
+              ".validate": "newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "s6a": {
+          ".write": "!newData.exists()",
+          "$dev": {
+            ".write": "root.child('rooms').child($room).child('until').val() > now",
+            ".validate": "$dev.matches(/^[a-z0-9]{12,24}$/) && newData.hasChildren(['m', 't'])",
+            "m": {
+              ".validate": "newData.isString() && newData.val().matches(/^[MLX]{5}$/)"
+            },
+            "t": {
+              ".validate": "newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "s6b": {
+          ".write": "!newData.exists()",
+          "$dev": {
+            ".write": "root.child('rooms').child($room).child('until').val() > now",
+            ".validate": "$dev.matches(/^[a-z0-9]{12,24}$/) && newData.hasChildren(['m', 't'])",
+            "m": {
+              ".validate": "newData.isString() && newData.val().matches(/^[MLX]{5}$/)"
+            },
+            "t": {
+              ".validate": "newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }
