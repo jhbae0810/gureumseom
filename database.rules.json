@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        ".validate": "$room.matches(/^[0-9]{4}$/)",
+        "until": {
+          ".write": "!data.exists() || data.val() < now",
+          ".validate": "newData.isNumber() && newData.val() > now && newData.val() < now + 43200000"
+        },
+        "s3": {
+          ".write": "!newData.exists()",
+          "$dev": {
+            ".write": "root.child('rooms').child($room).child('until').val() > now",
+            ".validate": "$dev.matches(/^[a-z0-9]{12,24}$/) && newData.hasChildren(['ride', 'min', 't'])",
+            "ride": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4" },
+            "min": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 180" },
+            "why": { ".validate": "newData.isString() && newData.val().length <= 12" },
+            "t": { ".validate": "newData.val() == now" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
