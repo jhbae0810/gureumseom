@@ -236,25 +236,25 @@ body.joining .tools,body.joining nav,body.joining main{display:none}
 <div class="row" style="margin-bottom:12px"><button class="btn" id="a-chk">맞혀 보기</button><button class="btn ghost" id="a-rs">처음부터</button><span class="msg" id="a-msg" style="margin:0"></span><span class="sub" id="a-live" style="margin:0"></span></div>
 <div class="ais" id="ais"></div><details class="tip"><summary>교실에서 할 때</summary><dl><dt>핵심 개념</dt><dd>인공지능은 하는 일에 따라 쓰는 데이터 유형이 다름</dd><dt>발문</dt><dd>이 인공지능은 무엇을 보고, 듣고, 읽으면서 일하나요?</dd><dd>두 가지 유형을 함께 써야 하는 까닭은 무엇일까요?</dd><dt>흔한 오개념</dt><dd>인공지능은 한 가지 데이터만 쓴다고 생각함</dd><dt>준비와 진행</dt><dd>카드 8장을 모둠에 나눠 주고 유형 이름표 네 개 위에 올려놓기. 두 유형에 걸치는 카드는 가운데에 놓기</dd></dl></details></section>
 
-<section id="s6"><h2>실습 6: 치우친 카드로 규칙 만들기</h2><p class="scene">구름섬 숲에는 여기에만 사는 생물 모모와 루루가 살아요. 생물관 안내 로봇이 둘을 가려낼 수 있게 규칙을 만들어 주세요.</p>
+<section id="s6"><h2>실습 6: 모모와 루루를 찾아라</h2><p class="scene">구름섬 숲에는 여기에만 사는 생물 모모와 루루가 살아요. 모모와 루루는 한 마리씩이 아니라 여러 마리가 사는 두 종류예요. 생물관 안내 로봇이 둘을 가려낼 수 있게 규칙을 만들어 주세요.</p>
 <div class="sn" id="sn"></div>
-<div id="st1" class="st"><div class="box"><h3>이름을 모르는 생물 카드 15장이에요. 닮은 것끼리 모아 보세요</h3><div class="row" style="margin-bottom:12px"><span>묶음 색을 고른 다음 카드를 눌러요</span><span id="gs" class="row"></span><button class="btn ghost" id="g-sort">묶음별로 모아 보기</button><button class="btn ghost" id="g-rs">처음부터</button></div><div class="cards" id="c15"></div></div>
+<div id="st1" class="st"><div class="box"><h3>이름을 모르는 생물 카드 15장이에요. 모두 모모 아니면 루루예요. 두 무리로 나눠 보세요</h3><div class="row" style="margin-bottom:12px"><span>묶음 색을 고른 다음 카드를 눌러요</span><span id="gs" class="row"></span><button class="btn ghost" id="g-sort">묶음별로 모아 보기</button><button class="btn ghost" id="g-rs">처음부터</button></div><div class="cards" id="c15"></div></div>
 <div class="box"><h3>어디가 닮았나요? 찾은 특징을 적어요</h3><textarea id="feat" placeholder="예: 몸통 모양, …"></textarea></div></div>
 <div id="st2" class="st"><div class="box"><h3>사육사가 이름표를 붙여 준 카드 10장이에요</h3><div class="cards" id="c10"></div></div>
-<div class="box"><h3>모모를 알아보는 규칙을 한 문장으로 써요</h3><input type="text" id="rule1" style="width:100%" placeholder="~이면 모모"></div></div>
+<div class="box"><h3>모모를 알아보는 규칙을 한 문장으로 써요</h3><input type="text" id="rule1" style="width:100%" placeholder="~이면 모모, 아니면 루루"></div></div>
 <div id="st3" class="st"><div class="box"><h3>숲에서 새로 만난 생물 다섯 마리예요. 모모일까요, 루루일까요?</h3><p class="msg">내 규칙: <span id="rshow"></span></p><div class="test" id="tests"></div><div class="row" style="margin-top:12px"><span class="big" id="t-score"></span><button class="btn ghost" id="t-rs">다시 맞히기</button><button class="btn rose" id="t-why">왜 틀렸을까?</button></div><p class="sub" id="t-live" style="margin:8px 0 0"></p><p class="msg" id="t-msg"></p></div></div>
-<div id="st4" class="st"><div class="box"><h3>사육사가 카드 6장을 더 보내 줬어요. 이번에는 몸 색이 섞여 있어요</h3><div class="cards" id="c6" style="grid-template-columns:repeat(6,1fr)"></div></div>
+<div id="st4" class="st"><div class="box"><h3>사육사가 카드 6장을 더 보내 줬어요. 내 규칙이 이 카드에도 맞는지 살펴보세요</h3><div class="cards" id="c6" style="grid-template-columns:repeat(6,1fr)"></div></div>
 <div class="box"><h3>처음에 받은 이름표 카드 10장</h3><div class="cards" id="c10b" style="grid-template-columns:repeat(10,1fr)"></div></div>
-<div class="box"><h3>규칙을 고쳐 써요</h3><input type="text" id="rule2" style="width:100%" placeholder="~이면 모모"><div class="row" style="margin-top:10px"><button class="btn" id="go3">고친 규칙으로 다시 맞혀 보기</button></div></div></div>
+<div class="box"><h3>규칙을 고쳐 써요</h3><input type="text" id="rule2" style="width:100%" placeholder="~이면 모모, 아니면 루루"><div class="row" style="margin-top:10px"><button class="btn" id="go3">고친 규칙으로 다시 맞혀 보기</button></div></div></div>
 <details class="tip"><summary>교실에서 할 때</summary><dl><dt>핵심 개념</dt><dd>치우친 데이터로 만든 규칙은 새로운 데이터에서 틀릴 수 있음(데이터 편향)</dd><dt>발문</dt><dd>처음 받은 카드 10장에는 어떤 생물이 빠져 있었나요?</dd><dd>규칙을 바르게 고치려면 어떤 카드가 더 필요할까요?</dd><dt>흔한 오개념</dt><dd>데이터가 많기만 하면 공정하다고 생각함</dd><dt>준비와 진행</dt><dd>이름표 카드, 시험 카드, 보탬 카드를 봉투 세 개에 나눠 담고 단계마다 하나씩 열기</dd></dl></details></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const TYPES=['글자','숫자','이미지','소리'];
-const TABS=['짝 맞추기','데이터 사냥','설문 카드','도장 무늬','인공지능 찾기','치우친 카드'];
+const TABS=['짝 맞추기','데이터 사냥','설문 카드','도장 무늬','인공지능 찾기','모모와 루루'];
 /* tabs */
 function show(n){document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i==n+1));document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-selected',i==n+1));const h=n<0?'#home':'#s'+(n+1);if(location.hash!=h)history.replaceState(null,'',h);document.body.classList.toggle('athome',n<0);scrollTo(0,0);show.n=n;liveNow()}
-const HOME=[['구름섬 데이터 짝 맞추기','뒤집힌 카드에서 같은 일을 하는 두 장을 찾아요','h1'],['제한 시간 데이터 사냥','놀이기구 앞에서 2분 동안 데이터를 찾아요','h2'],['놀이기구 설문 카드','무엇부터 탈지 친구들에게 묻고 표로 정리해요','h3'],['무전으로 도장 무늬 보내기','정문에서 후문으로 무늬를 숫자로만 알려 줘요','h4'],['구름섬 인공지능 찾기','인공지능이 무엇을 보고 듣고 읽는지 맞혀요','h5'],['치우친 카드로 규칙 만들기','처음 보는 생물 모모와 루루를 가려내요','h6']];
+const HOME=[['구름섬 데이터 짝 맞추기','뒤집힌 카드에서 같은 일을 하는 두 장을 찾아요','h1'],['제한 시간 데이터 사냥','놀이기구 앞에서 2분 동안 데이터를 찾아요','h2'],['놀이기구 설문 카드','무엇부터 탈지 친구들에게 묻고 표로 정리해요','h3'],['무전으로 도장 무늬 보내기','정문에서 후문으로 무늬를 숫자로만 알려 줘요','h4'],['구름섬 인공지능 찾기','인공지능이 무엇을 보고 듣고 읽는지 맞혀요','h5'],['모모와 루루를 찾아라','처음 보는 생물 모모와 루루를 가려내요','h6']];
 {const b=el('button','','홈');b.onclick=()=>show(-1);$('#nav').append(b)}
 TABS.forEach((t,i)=>{const b=el('button','',`실습 ${i+1} ${t}`);b.onclick=()=>show(i);$('#nav').append(b)});
 const SPOT=[[16.51,43.68,16.57,30.18,'안내소','sl'],[39.35,29.33,20.1,36.88,'회전목마',''],[7.3,9.14,31.34,34.86,'롤러코스터',''],[39.06,0.0,21.17,30.82,'정문',''],[68.24,4.99,21.35,40.06,'대관람차',''],[62.5,40.91,33.55,34.86,'구름섬 숲','up']];
@@ -333,10 +333,10 @@ $('#a-chk').onclick=()=>{A.chk=true;aDraw()};$('#a-rs').onclick=()=>{A={pick:AIS
 
 /* 6 creatures */
 const STN=['1 특징 찾기','2 이름 보고 규칙 찾기','3 시험 카드 맞히기','4 카드 보태 다시'];let G={cur:0,grp:{},order:[...Array(15)].map((_,i)=>i+1),round:1,ans:{},st:0};
-const ANS={A:'모모',B:'루루',C:'모모',D:'루루',E:'루루'};
+const ANS={A:'모모',B:'루루',C:'모모',D:'모모',E:'루루'};
 function st(n){G.st=n;document.querySelectorAll('.st').forEach((s,i)=>s.style.display=i==n?'block':'none');document.querySelectorAll('#sn button').forEach((b,i)=>b.className='btn'+(i==n?'':' ghost'));if(n==2)tDraw();liveNow()}
 STN.forEach((t,i)=>{const b=el('button','btn ghost',t);b.onclick=()=>st(i);$('#sn').append(b)});
-[0,1,2,3].forEach(k=>{const b=el('button','gsel'+(k==0?' sel':''));b.style.background=`var(--t${k})`;b.onclick=()=>{G.cur=k;document.querySelectorAll('.gsel').forEach((x,j)=>x.classList.toggle('sel',j==k))};$('#gs').append(b)});
+[0,1].forEach(k=>{const b=el('button','gsel'+(k==0?' sel':''));b.style.background=`var(--t${k})`;b.onclick=()=>{G.cur=k;document.querySelectorAll('.gsel').forEach((x,j)=>x.classList.toggle('sel',j==k))};$('#gs').append(b)});
 function cDraw(){const c=$('#c15');c.innerHTML='';G.order.forEach(id=>{const b=el('button',G.grp[id]!=null?'g'+G.grp[id]:'',`<img src="cr/c${id}.jpg" alt="카드 ${id}">`);b.onclick=()=>{G.grp[id]=G.grp[id]===G.cur?null:G.cur;cDraw()};c.append(b)})}
 $('#g-sort').onclick=()=>{G.order.sort((a,b)=>(G.grp[a]??9)-(G.grp[b]??9)||a-b);cDraw()};$('#g-rs').onclick=()=>{G.grp={};G.order.sort((a,b)=>a-b);cDraw()};
 function imgs(sel,pre,ids){$(sel).innerHTML=ids.map(i=>`<div><img src="cr/${pre}${i}.jpg" alt=""></div>`).join('')}
@@ -344,10 +344,10 @@ imgs('#c10','t',[1,2,3,4,5,6,7,8,9,10]);imgs('#c10b','t',[1,2,3,4,5,6,7,8,9,10])
 function tDraw(){$('#rshow').textContent=(G.round==2?$('#rule2').value:$('#rule1').value)||'(아직 규칙을 쓰지 않았어요)';const w=$('#tests');w.innerHTML='';const keys=Object.keys(ANS);let n=0,ok=0;const cur=live6(G.round==2?'s6b':'s6a'),prev=G.round==2?live6('s6a'):null;$('#t-live').textContent=prev?(cur.length||prev.length?`답한 사람: 처음 ${prev.length}명, 다시 ${cur.length}명`:''):cur.length?`답한 사람 ${cur.length}명`:'';
  keys.forEach((k,i)=>{const done=G.ans[k]!=null,open=i==0||G.ans[keys[i-1]]!=null;const d=el('div','tc'+(done?(G.ans[k]==ANS[k]?' ok':' no'):''));
   if(!open){d.innerHTML=`<div style="aspect-ratio:320/395;border-radius:10px;background:var(--pale);display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--mid)">${k}</div>`}
-  else{d.innerHTML=`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`;if(done){n++;ok+=G.ans[k]==ANS[k];d.append(el('div','ans',`내 답 ${G.ans[k]}, 정답은 ${ANS[k]}`))}else{const r=el('div','row');r.style.justifyContent='center';r.style.marginTop='6px';['모모','루루','모르겠어요'].forEach(a=>{const b=el('button','btn'+(a=='모르겠어요'?' ghost':''),a);b.onclick=()=>{G.ans[k]=a;tDraw()};r.append(b)});d.append(r)}if(cur.length||(prev&&prev.length)){const v=el('div','lv6');J6.forEach(([c,t])=>{const a=cur.filter(m=>m[i]==c).length,p=prev?prev.filter(m=>m[i]==c).length:null;v.append(el('div','lvr'+(done&&t==ANS[k]?' ok':''),`<span>${t}</span><div><i style="width:${cur.length?a/cur.length*100:0}%"></i></div><b>${p!=null?p+' → '+a:a}</b>`))});d.append(v)}}w.append(d)});
+  else{d.innerHTML=`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`;if(done){n++;ok+=G.ans[k]==ANS[k];d.append(el('div','ans',`내 답 ${G.ans[k]}, 정답은 ${ANS[k]}`))}else{const r=el('div','row');r.style.justifyContent='center';r.style.marginTop='6px';['모모','루루'].forEach(a=>{const b=el('button','btn'+(a=='모르겠어요'?' ghost':''),a);b.onclick=()=>{G.ans[k]=a;tDraw()};r.append(b)});d.append(r)}if(cur.length||(prev&&prev.length)){const v=el('div','lv6');J6.forEach(([c,t])=>{const a=cur.filter(m=>m[i]==c).length,p=prev?prev.filter(m=>m[i]==c).length:null;v.append(el('div','lvr'+(done&&t==ANS[k]?' ok':''),`<span>${t}</span><div><i style="width:${cur.length?a/cur.length*100:0}%"></i></div><b>${p!=null?p+' → '+a:a}</b>`))});d.append(v)}}w.append(d)});
  if(n==5&&G.round!=2)G.first=ok;$('#t-score').textContent=n?(G.round==2&&n==5&&G.first!=null?`처음 규칙으로는 ${G.first}마리, 고친 규칙으로는 ${ok}마리 맞혔어요`:`${n}마리 가운데 ${ok}마리 맞혔어요`):'';$('#t-why').style.display=n==5&&G.round==1?'':'none';if(n<5)$('#t-msg').textContent=''}
 $('#t-rs').onclick=()=>{G.ans={};tDraw()};
-$('#t-why').onclick=()=>{$('#t-msg').className='msg';$('#t-msg').innerHTML='이름표가 붙은 카드 10장을 다시 보세요. 모모는 모두 분홍색, 루루는 모두 하늘색이었어요. 처음 받은 카드가 한쪽으로 치우쳐 있었던 거예요.<br>둘이 정말로 다른 곳은 꼬리 끝이에요. 털방울이면 모모, 세모면 루루예요. 4단계에서 카드를 더 보고 규칙을 고쳐 봐요.'};
+$('#t-why').onclick=()=>{$('#t-msg').className='msg';$('#t-msg').innerHTML='이름표가 붙은 카드 10장을 다시 보세요. 모모는 모두 분홍색, 루루는 모두 하늘색이었어요.<br>처음 받은 카드에 없던 생물은 무엇일까요? 4단계에서 카드를 더 보고 규칙을 고쳐 봐요.'};
 $('#go3').onclick=()=>{G.round=2;G.ans={};st(2)};
 /* live: 참여자 기기와 실시간 연결 */
 const DB='https://gureumseom-6a4a3-default-rtdb.asia-southeast1.firebasedatabase.app';/* 파이어베이스 실시간 데이터베이스 주소 */
@@ -394,7 +394,7 @@ function liveInit(){try{const r=JSON.parse(store.get('gs_room'));if(DB&&r&&r.unt
 
 /* join: 참여자 화면 */
 let J={code:null,now:undefined,dev:null,edit:false,timer:null,ride:null,a5:AIS.map(()=>0),a6:{}};
-const J6=[['M','모모'],['L','루루'],['X','모르겠어요']];
+const J6=[['M','모모'],['L','루루']];
 RIDES.forEach((r,i)=>{const b=el('button','chip',r);b.onclick=()=>{J.ride=i;document.querySelectorAll('#j-ride .chip').forEach((x,k)=>x.classList.toggle('sel',k==i))};$('#j-ride').append(b)});
 function j5Draw(){const g=$('#j-ais');g.innerHTML='';AIS.forEach(([t,d],i)=>{const c=el('div','ai',`<small>AI ${i+1}</small><b>${t}</b><p>${d}</p>`),r=el('div','row');TYPES.forEach((_,k)=>{const b=tpBtn(k,!!(J.a5[i]>>k&1));b.onclick=()=>{J.a5[i]^=1<<k;j5Draw()};r.append(b)});c.append(r);g.append(c)})}
 function j6Draw(){const g=$('#j-tests');g.innerHTML='';Object.keys(ANS).forEach(k=>{const d=el('div','jt',`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`),r=el('div','jb');J6.forEach(([v,t])=>{const b=el('button','chip'+(J.a6[k]==v?' sel':''),t);b.onclick=()=>{J.a6[k]=v;j6Draw()};r.append(b)});d.append(r);g.append(d)})}
