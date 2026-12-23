@@ -246,7 +246,7 @@ body.joining .tools,body.joining nav,body.joining main{display:none}
 <div id="st4" class="st"><div class="box"><h3>사육사가 카드 6장을 더 보내 줬어요. 내 규칙이 이 카드에도 맞는지 살펴보세요</h3><div class="cards" id="c6" style="grid-template-columns:repeat(6,1fr)"></div></div>
 <div class="box"><h3>처음에 받은 이름표 카드 10장</h3><div class="cards" id="c10b" style="grid-template-columns:repeat(10,1fr)"></div></div>
 <div class="box"><h3>규칙을 고쳐 써요</h3><input type="text" id="rule2" style="width:100%" placeholder="~이면 모모, 아니면 루루"><div class="row" style="margin-top:10px"><button class="btn" id="go3">고친 규칙으로 다시 맞혀 보기</button></div></div></div>
-<details class="tip"><summary>교실에서 할 때</summary><dl><dt>핵심 개념</dt><dd>치우친 데이터로 만든 규칙은 새로운 데이터에서 틀릴 수 있음(데이터 편향)</dd><dt>발문</dt><dd>처음 받은 카드 10장에는 어떤 생물이 빠져 있었나요?</dd><dd>규칙을 바르게 고치려면 어떤 카드가 더 필요할까요?</dd><dt>흔한 오개념</dt><dd>데이터가 많기만 하면 공정하다고 생각함</dd><dt>준비와 진행</dt><dd>이름표 카드, 시험 카드, 보탬 카드를 봉투 세 개에 나눠 담고 단계마다 하나씩 열기</dd></dl></details></section>
+<details class="tip"><summary>교실에서 할 때</summary><dl><dt>핵심 개념</dt><dd>치우친 데이터로 만든 규칙은 새로운 데이터에서 틀릴 수 있음(데이터 편향)</dd><dt>발문</dt><dd>이름표 카드 10장에는 어떤 생물이 빠져 있었나요?</dd><dd>규칙을 바르게 고치려면 어떤 카드가 더 필요할까요?</dd><dt>흔한 오개념</dt><dd>데이터가 많기만 하면 공정하다고 생각함</dd><dt>준비와 진행</dt><dd>이름표 카드, 시험 카드, 보탬 카드를 봉투 세 개에 나눠 담고 단계마다 하나씩 열기</dd></dl></details></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -348,7 +348,7 @@ function tDraw(){$('#rshow').textContent=(G.round==2?$('#rule2').value:$('#rule1
   else{d.innerHTML=`<img src="cr/x${k}.jpg" alt="시험 카드 ${k}">`;if(done){n++;ok+=G.ans[k]==ANS[k];d.append(el('div','ans',`내 답 ${G.ans[k]}, 정답은 ${ANS[k]}`))}else{const r=el('div','row');r.style.justifyContent='center';r.style.marginTop='6px';['모모','루루'].forEach(a=>{const b=el('button','btn'+(a=='모르겠어요'?' ghost':''),a);b.onclick=()=>{G.ans[k]=a;tDraw()};r.append(b)});d.append(r)}if(cur.length||(prev&&prev.length)){const v=el('div','lv6');J6.forEach(([c,t])=>{const a=cur.filter(m=>m[i]==c).length,p=prev?prev.filter(m=>m[i]==c).length:null;v.append(el('div','lvr'+(done&&t==ANS[k]?' ok':''),`<span>${t}</span><div><i style="width:${cur.length?a/cur.length*100:0}%"></i></div><b>${p!=null?p+' → '+a:a}</b>`))});d.append(v)}}w.append(d)});
  if(n==5&&G.round!=2)G.first=ok;$('#t-score').textContent=n?(G.round==2&&n==5&&G.first!=null?`처음 규칙으로는 ${G.first}마리, 고친 규칙으로는 ${ok}마리 맞혔어요`:`${n}마리 가운데 ${ok}마리 맞혔어요`):'';$('#t-why').style.display=n==5&&G.round==1?'':'none';if(n<5)$('#t-msg').textContent=''}
 $('#t-rs').onclick=()=>{G.ans={};tDraw()};
-$('#t-why').onclick=()=>{$('#t-msg').className='msg';$('#t-msg').innerHTML='이름표가 붙은 카드 10장을 다시 보세요. 모모는 모두 분홍색, 루루는 모두 하늘색이었어요.<br>처음 받은 카드에 없던 생물은 무엇일까요? 4단계에서 카드를 더 보고 규칙을 고쳐 봐요.'};
+$('#t-why').onclick=()=>{$('#t-msg').className='msg';$('#t-msg').innerHTML='이름표가 붙은 카드 10장을 다시 보세요. 모모는 모두 분홍색, 루루는 모두 하늘색이었어요.<br>이름표 카드에 없던 생물은 무엇일까요? 4단계에서 카드를 더 보고 규칙을 고쳐 봐요.'};
 $('#go3').onclick=()=>{G.round=2;G.ans={};st(2)};
 /* live: 참여자 기기와 실시간 연결 */
 const DB='https://gureumseom-6a4a3-default-rtdb.asia-southeast1.firebasedatabase.app';/* 파이어베이스 실시간 데이터베이스 주소 */
